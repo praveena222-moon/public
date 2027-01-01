@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RakshaRide - Every Ride Deserves a Safer Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Instrument+Sans:wght@400;600&family=Fira+Code:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #0d1b2a;
+      --surface-2: #121c2a;
+      --border: #273140;
+      --cyan: #00d4ff;
+      --cyan-soft: #b4ebff;
+      --green: #20e3a2;
+      --red: #ff4d5a;
+      --red-soft: #ffdad9;
+      --text: #f8fafc;
+      --muted: #a7b4c5;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: 'Manrope', system-ui, sans-serif; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      letter-spacing: normal;
+      text-transform: none;
+      white-space: nowrap;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      flex-shrink: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section { padding: 96px 0; }
+    .section-alt { background: rgba(13, 27, 42, 0.4); border-top: 1px solid rgba(39, 49, 64, 0.5); border-bottom: 1px solid rgba(39, 49, 64, 0.5); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 17px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      max-width: 768px;
+    }
+
+    .section-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 768px;
+      margin-top: 16px;
+    }
+
+    .section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-radius: var(--radius-sm);
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #001f27;
+      box-shadow: 0 10px 15px -3px rgba(0, 212, 255, 0.25), 0 4px 6px -4px rgba(0, 212, 255, 0.25);
+    }
+    .btn-secondary {
+      background: rgba(13, 27, 42, 0.8);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: var(--red);
+      color: #410008;
+      box-shadow: 0 10px 15px -3px rgba(255, 77, 90, 0.2), 0 4px 6px -4px rgba(255, 77, 90, 0.2);
+    }
+    .btn-success {
+      background: var(--green);
+      color: #002114;
+    }
+    .btn-block { width: 100%; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 17, 31, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #003642;
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+    }
+    .brand-name { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.5px; }
+
+    .primary-nav { display: flex; gap: 32px; }
+    .primary-nav a { font-weight: 600; font-size: 14px; color: var(--muted); letter-spacing: 0.2px; }
+    .primary-nav a.active, .primary-nav a:hover { color: var(--text); }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 96px 0; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 212, 255, 0.05), rgba(0, 212, 255, 0));
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .hero-left .eyebrow { background: rgba(0, 54, 66, 0.8); border: 1px solid rgba(0, 212, 255, 0.4); color: var(--cyan-soft); align-self: flex-start; }
+    .hero-left .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.14; }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead { font-size: 18px; color: var(--muted); line-height: 28px; max-width: 620px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 4px; }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      border-top: 1px solid rgba(39, 49, 64, 0.6);
+      padding-top: 17px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+
+    /* Hero visual */
+    .hero-right {
+      grid-column: 7 / span 6;
+      position: relative;
+      background: rgba(13, 27, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+      box-shadow: 0 25px 50px -12px rgba(0, 212, 255, 0.1);
+      overflow: hidden;
+      min-height: 380px;
+    }
+    .road-art {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 30%, rgba(0, 212, 255, 0.25), transparent 45%),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(0, 212, 255, 0.07) 38px 39px),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(0, 212, 255, 0.07) 38px 39px),
+        linear-gradient(180deg, #0a1a2c, #07111f);
+      opacity: 0.9;
+    }
+    .road-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(33deg, var(--bg) 0%, rgba(7, 17, 31, 0.8) 50%, rgba(7, 17, 31, 0) 100%);
+    }
+    .rider-icon {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+      font-size: 120px;
+      color: rgba(0, 212, 255, 0.35);
+      z-index: 1;
+    }
+    .visual-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; height: 100%; }
+    .visual-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 17px;
+      border-radius: 9999px;
+      background: rgba(18, 28, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(32, 227, 162, 0.4);
+      font-size: 13px;
+      font-family: 'Fira Code', monospace;
+    }
+    .chip.cyan { border-color: rgba(0, 212, 255, 0.4); font-family: 'Instrument Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--cyan); letter-spacing: 0.4px; padding: 5px 17px; }
+    .visual-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: end; margin-top: auto; }
+    .phone {
+      grid-column: 1 / span 7;
+      background: rgba(7, 17, 31, 0.95);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .phone-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 9px; }
+    .phone-head-left { display: flex; gap: 8px; align-items: center; }
+    .phone-head-left .icon { color: var(--cyan); }
+    .phone-title { font-weight: 600; font-size: 16px; }
+    .phone-sub { color: var(--muted); font-size: 12px; letter-spacing: 0.4px; }
+    .dot-live { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .row-item {
+      background: var(--surface);
+      border: 1px solid rgba(39, 49, 64, 0.6);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .row-item b { font-size: 12px; font-weight: 600; letter-spacing: 0.4px; }
+    .alert-card {
+      grid-column: 8 / span 5;
+      background: rgba(18, 28, 42, 0.95);
+      border: 1px solid rgba(255, 77, 90, 0.6);
+      border-radius: var(--radius-md);
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 25px 50px -12px rgba(255, 77, 90, 0.2);
+    }
+    .alert-head { display: flex; gap: 8px; align-items: flex-start; }
+    .alert-icon {
+      width: 36px; height: 36px; border-radius: 12px; background: #680013;
+      color: var(--red-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .alert-title { color: var(--red); font-weight: 600; font-size: 14px; letter-spacing: 0.2px; line-height: 20px; }
+    .alert-text { color: var(--muted); font-size: 13px; }
+    .alert-text strong { color: var(--text); font-weight: 600; }
+    .alert-btn { background: var(--green); color: #002114; border-radius: var(--radius-sm); text-align: center; padding: 8px 16px; font-weight: 600; font-size: 14px; }
+
+    /* Problem cards */
+    .card-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      background: rgba(13, 27, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .card-header { display: flex; align-items: center; gap: 16px; }
+    .icon-box {
+      width: 48px; height: 48px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .icon-box.red { background: #680013; color: var(--red-soft); }
+    .icon-box.teal { background: #003642; color: var(--cyan-soft); }
+    .icon-box.green { background: #003825; color: #beffdc; }
+    .icon-box.sm { width: 44px; height: 44px; }
+    .card h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.1px; line-height: 28px; }
+    .card p { font-size: 15px; color: var(--muted); line-height: 24px; }
+
+    /* Features */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .feature {
+      background: rgba(13, 27, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .feature h3 { font-size: 20px; font-weight: 600; line-height: 28px; }
+    .feature p { font-size: 15px; color: var(--muted); line-height: 24px; }
+
+    /* How it works */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step-top { display: flex; justify-content: space-between; align-items: center; }
+    .step-label { font-family: 'Fira Code', monospace; font-weight: 500; font-size: 13px; }
+    .step h3 { font-size: 20px; font-weight: 600; line-height: 28px; }
+    .step p { font-size: 15px; color: var(--muted); line-height: 24px; }
+
+    /* Cyber safety */
+    .cyber-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center; }
+    .cyber-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .cyber-left .status {
+      align-self: flex-start;
+      background: #003825;
+      border: 1px solid rgba(32, 227, 162, 0.4);
+      border-radius: 9999px;
+      padding: 5px 17px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #beffdc;
+    }
+    .cyber-left h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.8px; line-height: 48px; }
+    .cyber-left > p { font-size: 18px; color: var(--muted); line-height: 28px; }
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 24px; }
+    .check-item .icon { color: var(--green); }
+
+    .scanner {
+      grid-column: 7 / span 6;
+      background: rgba(13, 27, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    .scanner-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; border-bottom: 1px solid var(--border); }
+    .scanner-title { display: flex; gap: 8px; align-items: center; }
+    .scanner-title .icon { color: var(--cyan); font-size: 22px; }
+    .scanner-title h3 { font-size: 20px; font-weight: 600; }
+    .scanner-title small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.4px; }
+    .pill-ok { background: #003825; color: #beffdc; border-radius: 9999px; padding: 4px 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; }
+    .scan-card { border-radius: var(--radius-md); padding: 17px; display: flex; flex-direction: column; gap: 8px; }
+    .scan-card.bad { background: rgba(104, 0, 19, 0.4); border: 1px solid rgba(255, 77, 90, 0.5); }
+    .scan-card.good { background: var(--surface-2); border: 1px solid rgba(32, 227, 162, 0.4); }
+    .scan-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .scan-label { font-size: 12px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; }
+    .scan-card.bad .scan-label { color: var(--red); }
+    .scan-card.good .scan-label { color: var(--green); }
+    .scan-risk { font-family: 'Fira Code', monospace; font-size: 13px; color: var(--muted); }
+    .scan-msg { font-size: 13px; color: var(--text); line-height: 20px; }
+    .scan-flag { display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: 0.4px; color: var(--red); }
+    .scan-flag .icon { font-size: 16px; }
+
+    /* About / core banner */
+    .core-banner { text-align: center; }
+    .core-banner .icon { font-size: 40px; color: var(--cyan); }
+    .core-banner h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.8px; line-height: 48px; max-width: 900px; margin: 24px auto 0; }
+    .core-banner p { font-size: 18px; color: var(--muted); line-height: 28px; max-width: 672px; margin: 24px auto 0; }
+
+    /* Form + audit */
+    .audit-wrap {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px;
+      align-items: start;
+    }
+    .audit-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 20px; }
+    .audit-copy h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.8px; line-height: 48px; }
+    .audit-copy p { font-size: 18px; color: var(--muted); line-height: 28px; }
+    .price-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      background: #003642;
+      border: 1px solid rgba(0, 212, 255, 0.4);
+    }
+    .price-badge .price { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 800; color: var(--cyan); }
+    .price-badge .label { font-size: 13px; color: var(--cyan-soft); font-weight: 600; }
+
+    .form-card {
+      grid-column: 7 / span 6;
+      background: rgba(13, 27, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 212, 255, 0.1);
+    }
+    .form-card h3 { font-size: 22px; font-weight: 700; }
+    .form-card .form-sub { font-size: 14px; color: var(--muted); margin-top: -12px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: 0.2px; }
+    .field input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input::placeholder { color: #5d6b7e; }
+    .field input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15); }
+    .field input:invalid:not(:placeholder-shown) { border-color: var(--red); }
+    .form-status { font-size: 14px; min-height: 20px; }
+    .form-status.ok { color: var(--green); }
+    .form-status.err { color: var(--red); }
+    .form-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+    .audit-btn { font-size: 15px; }
+
+    /* Footer */
+    .site-footer { background: #07111f; border-top: 1px solid var(--border); padding: 33px 0 32px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .footer-brand { display: flex; gap: 8px; align-items: center; }
+    .footer-brand .icon { color: var(--cyan); }
+    .footer-brand b { font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; display: block; }
+    .footer-brand small { font-size: 13px; color: var(--muted); letter-spacing: 0.1px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+    .footer-lang { font-size: 13px; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .primary-nav { gap: 20px; }
+      .hero h1 { font-size: 46px; }
+    }
+
+    @media (max-width: 960px) {
+      .primary-nav, .nav-right .btn-primary { display: none; }
+      .primary-nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 32px;
+        gap: 16px;
+      }
+      .menu-toggle { display: inline-flex; }
+      .hero-left, .hero-right, .cyber-left, .scanner, .audit-copy, .form-card {
+        grid-column: 1 / -1;
+      }
+      .hero-right { min-height: 340px; }
+      .card-grid-3, .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-title, .cyber-left h2, .audit-copy h2, .core-banner h2 { font-size: 32px; line-height: 40px; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .section { padding: 64px 0; }
+      .hero { padding: 56px 0; }
+      .hero h1 { font-size: 34px; line-height: 42px; letter-spacing: -0.8px; }
+      .hero p.lead, .cyber-left > p, .audit-copy p, .core-banner p { font-size: 16px; line-height: 26px; }
+      .trust-row { grid-template-columns: 1fr; gap: 12px; }
+      .card-grid-3, .feature-grid, .steps-grid { grid-template-columns: 1fr; }
+      .visual-body { grid-template-columns: 1fr; }
+      .phone, .alert-card { grid-column: auto; }
+      .btn { width: 100%; }
+      .cta-row .btn { width: 100%; }
+      .form-card { padding: 24px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+      .primary-nav.open { top: 80px; }
+      .nav { height: 72px; }
+      .site-header .brand-name { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#top" class="brand" aria-label="RakshaRide home">
+          <span class="brand-mark"><span class="icon">shield_lock</span></span>
+          <span class="brand-name">RakshaRide</span>
+        </a>
+
+        <div class="primary-nav" id="primaryNav">
+          <a href="#top" class="active">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#cyber-safety">Cyber Safety</a>
+          <a href="#audit">About Us</a>
+        </div>
+
+        <div class="nav-right">
+          <span class="lang-pill"><span class="icon" style="font-size:16px">language</span>English</span>
+          <a href="#audit" class="btn btn-primary" style="padding:8px 24px;">Get Started</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+            <span class="icon">menu</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <span class="eyebrow">Smart Mobility × Cyber Security</span>
+            <h1>Every Ride Deserves<br />a <span class="gradient-text">Safer Journey.</span></h1>
+            <p class="lead">RakshaRide is your intelligent safety companion that detects accidents, automatically alerts your loved ones, and protects you from digital scams — all in one platform.</p>
+            <div class="cta-row">
+              <a href="#features" class="btn btn-primary">Explore Features <span class="icon" style="font-size:16px">arrow_forward</span></a>
+              <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+            </div>
+            <div class="trust-row">
+              <div class="trust-item"><span class="icon" style="color:var(--cyan)">sensors</span>Automatic Crash Detection</div>
+              <div class="trust-item"><span class="icon" style="color:var(--green)">translate</span>3-Language Support</div>
+              <div class="trust-item"><span class="icon" style="color:var(--cyan)">verified_user</span>24/7 Safety Concept</div>
+            </div>
+          </div>
+
+          <div class="hero-right" aria-label="RakshaRide app preview">
+            <div class="road-art" aria-hidden="true"></div>
+            <span class="icon rider-icon" aria-hidden="true">two_wheeler</span>
+            <div class="visual-inner">
+              <div class="visual-top">
+                <span class="chip"><span class="icon" style="font-size:16px;color:var(--cyan)">location_on</span>12.9716° N, 77.5946° E</span>
+                <span class="chip cyan"><span class="icon" style="font-size:16px">shield</span>Cyber Shield Active</span>
+              </div>
+              <div class="visual-body">
+                <div class="phone">
+                  <div class="phone-head">
+                    <div class="phone-head-left">
+                      <span class="icon">two_wheeler</span>
+                      <div>
+                        <div class="phone-title">RakshaRide Protection</div>
+                        <div class="phone-sub">Status: Protection Dashboard</div>
+                      </div>
+                    </div>
+                    <span class="dot-live"></span>
+                  </div>
+                  <div class="row-item"><span>Ride Monitoring</span><b style="color:var(--green)">Active</b></div>
+                  <div class="row-item"><span>GPS Location</span><b style="color:var(--cyan)">Connected</b></div>
+                  <div class="row-item"><span>Emergency Contacts</span><b style="color:var(--text)">3 Added</b></div>
+                  <div class="row-item"><span>Cyber Shield</span><b style="color:var(--green)">Enabled</b></div>
+                </div>
+                <div class="alert-card">
+                  <div class="alert-head">
+                    <div class="alert-icon"><span class="icon">warning</span></div>
+                    <div>
+                      <div class="alert-title">ACCIDENT<br />DETECTED!</div>
+                    </div>
+                  </div>
+                  <div class="alert-text">Emergency alert will be sent in <strong>10</strong> seconds.</div>
+                  <div class="alert-btn">I'm OK</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">One Journey. Multiple Threats. One Smart Solution.</h2>
+          <p class="section-sub">Every day, riders face unexpected road accidents and increasing digital threats. Traditional safety solutions often depend on manual intervention, leaving vulnerable commuters unprotected.</p>
+        </div>
+        <div class="card-grid-3">
+          <article class="card">
+            <header class="card-header">
+              <div class="icon-box red"><span class="icon" style="font-size:22px">warning</span></div>
+              <h3>Every Second Matters</h3>
+            </header>
+            <p>When an accident occurs, delayed emergency assistance can have serious consequences, especially when the rider is unconscious.</p>
+          </article>
+          <article class="card">
+            <header class="card-header">
+              <div class="icon-box teal"><span class="icon" style="font-size:22px">notifications_active</span></div>
+              <h3>What If You Can't Call for Help?</h3>
+            </header>
+            <p>Traditional SOS systems require manual action. RakshaRide aims to automatically detect crashes and notify emergency contacts.</p>
+          </article>
+          <article class="card">
+            <header class="card-header">
+              <div class="icon-box green"><span class="icon" style="font-size:22px">shield</span></div>
+              <h3>Stay Safe Beyond the Road</h3>
+            </header>
+            <p>Fake e-challan messages, suspicious UPI links, and scam attempts put everyday commuters at risk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Powerful Features. Smarter Protection.</h2>
+          <p class="section-sub">Everything a modern rider needs to stay safe on the road and online.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="icon-box teal sm"><span class="icon">sensors</span></div>
+            <h3>AI-Powered Crash Detection</h3>
+            <p>Uses smartphone accelerometer and GPS data to identify sudden impacts followed by stillness.</p>
+          </article>
+          <article class="feature">
+            <div class="icon-box green sm"><span class="icon">send</span></div>
+            <h3>Automatic Emergency Alerts</h3>
+            <p>Automatically sends SMS alerts with a live location link to registered family members and emergency contacts.</p>
+          </article>
+          <article class="feature">
+            <div class="icon-box teal sm"><span class="icon">timer</span></div>
+            <h3>Smart False Alarm Prevention</h3>
+            <p>A 10-second confirmation countdown with voice cancellation and a siren helps reduce accidental emergency alerts.</p>
+          </article>
+          <article class="feature">
+            <div class="icon-box red sm"><span class="icon">verified_user</span></div>
+            <h3>Dead-Phone Backup</h3>
+            <p>A server-side dead-man switch can notify emergency contacts with the last known location if device pings stop suddenly after high-speed movement.</p>
+          </article>
+          <article class="feature">
+            <div class="icon-box teal sm"><span class="icon">location_on</span></div>
+            <h3>Accident Black-Spot Warnings</h3>
+            <p>Provides advance warnings when riders approach accident-prone locations using public accident data.</p>
+          </article>
+          <article class="feature">
+            <div class="icon-box green sm"><span class="icon">translate</span></div>
+            <h3>Multilingual Support</h3>
+            <p>Emergency alerts and voice prompts in English, Tamil, and Hindi to make safety accessible to more Indian riders.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Autonomous Protection in Four Steps</h2>
+          <p class="section-sub">Built to work silently in the background from the moment you start your two-wheeler.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step">
+            <div class="step-top">
+              <span class="step-label" style="color:var(--cyan)">STEP 1</span>
+              <span class="icon" style="color:var(--cyan)">two_wheeler</span>
+            </div>
+            <h3>Start Your Ride</h3>
+            <p>Motion sensors and GPS telemetry activate automatically while black-spot radar watches the road ahead.</p>
+          </article>
+          <article class="step">
+            <div class="step-top">
+              <span class="step-label" style="color:var(--red)">STEP 2</span>
+              <span class="icon" style="color:var(--red)">crisis_alert</span>
+            </div>
+            <h3>Impact Verification</h3>
+            <p>Sudden impact followed by stillness triggers a 10-second siren and voice-cancel countdown.</p>
+          </article>
+          <article class="step">
+            <div class="step-top">
+              <span class="step-label" style="color:var(--green)">STEP 3</span>
+              <span class="icon" style="color:var(--green)">share_location</span>
+            </div>
+            <h3>Instant Dispatch</h3>
+            <p>Multilingual SMS alerts with live GPS coordinates reach your family — even if your phone loses power.</p>
+          </article>
+          <article class="step">
+            <div class="step-top">
+              <span class="step-label" style="color:var(--cyan)">STEP 4</span>
+              <span class="icon" style="color:var(--cyan)">security</span>
+            </div>
+            <h3>Always-On Cyber Guard</h3>
+            <p>Incoming e-challan messages and UPI payment links are screened continuously with 1930 reporting ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cyber Safety -->
+    <section class="section" id="cyber-safety">
+      <div class="container">
+        <div class="cyber-grid">
+          <div class="cyber-left">
+            <span class="status">Cyber Protection Shield</span>
+            <h2>Stop Fake e-Challan Scams<br />&amp; Fraudulent UPI Links</h2>
+            <p>Two-wheeler commuters are frequent targets of forged traffic fine SMS alerts and malicious payment links. RakshaRide inspects suspicious messages in real time and connects you to official cybercrime helplines in one tap.</p>
+            <div class="check-list">
+              <div class="check-item"><span class="icon">check_circle</span><span>Real-time detection of spoofed Parivahan / e-challan SMS domains and unknown UPI handles.</span></div>
+              <div class="check-item"><span class="icon">check_circle</span><span>One-tap cybercrime reporting directly to National Helpline 1930 and the Chakshu portal.</span></div>
+            </div>
+            <div>
+              <a href="#audit" class="btn btn-danger">
+                <span class="icon" style="font-size:16px">gpp_maybe</span>
+                Report to 1930 / Chakshu
+              </a>
+            </div>
+          </div>
+
+          <aside class="scanner" aria-label="SMS and UPI threat scanner preview">
+            <div class="scanner-head">
+              <div class="scanner-title">
+                <span class="icon">gpp_maybe</span>
+                <div>
+                  <h3>SMS &amp; UPI Threat Scanner</h3>
+                  <small>Live Heuristic Inspection</small>
+                </div>
+              </div>
+              <span class="pill-ok">Protected</span>
+            </div>
+
+            <div class="scan-card bad">
+              <div class="scan-meta">
+                <span class="scan-label">Blocked Fake e-Challan SMS</span>
+                <span class="scan-risk">Risk: High</span>
+              </div>
+              <p class="scan-msg">"Notice: Vehicle KA-01-XX-4821 has an unpaid fine of ₹2,500. Pay immediately via echallan-pay-verify.in/upi to avoid license suspension."</p>
+              <div class="scan-flag"><span class="icon">report</span>Flagged: Unofficial domain &amp; suspicious UPI redirect</div>
+            </div>
+
+            <div class="scan-card good">
+              <div class="scan-meta">
+                <span class="scan-label">Verified Official Alert</span>
+                <span class="scan-risk" style="color:var(--green)">Safe</span>
+              </div>
+              <p class="scan-msg">Official traffic notifications only link to verified <span style="font-family:'Fira Code',monospace;color:var(--text)">.gov.in</span> portals and never demand instant UPI transfers.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Message Banner -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="core-banner">
+          <span class="icon">verified_user</span>
+          <h2>"Your Safety. Our Priority. Every Ride, Every Click."</h2>
+          <p>RakshaRide is built for millions of everyday two-wheeler commuters across India — uniting real-time crash telemetry, dead-phone resilience, and digital fraud defense in one dependable companion.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Audit + Form (added section) -->
+    <section class="section" id="audit">
+      <div class="container">
+        <div class="audit-wrap">
+          <div class="audit-copy">
+            <span class="status" style="align-self:flex-start;background:#003642;border:1px solid rgba(0,212,255,0.4);border-radius:9999px;padding:5px 17px;font-size:12px;font-weight:600;letter-spacing:0.6px;text-transform:uppercase;color:var(--cyan-soft);">Free Safety Audit</span>
+            <h2>Get Your Ride Safety Audit</h2>
+            <p>Tell us where to reach you and we'll get in touch about your ride protection setup. Want to check your safety setup right away? Book your audit below.</p>
+            <div class="price-badge">
+              <span class="price">₹1</span>
+              <span class="label">Audit fee, paid securely via Cashfree</span>
+            </div>
+          </div>
+
+          <form class="form-card" id="leadForm" novalidate>
+            <h3>Request a Callback</h3>
+            <p class="form-sub">We only use your details to contact you about RakshaRide.</p>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()-]{7,20}" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Submit</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+            <hr class="form-divider" />
+
+            <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-block audit-btn">
+              <span class="icon" style="font-size:18px">lock</span>
+              Free Audit for ₹1
+            </a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <span class="icon">shield_lock</span>
+          <div>
+            <b>RakshaRide</b>
+            <small>Smart Road Safety &amp; Cyber Protection</small>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#top">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#cyber-safety">Cyber Safety</a>
+          <a href="#about">About Us</a>
+        </nav>
+        <div class="footer-lang">English · தமிழ் · हिंदी</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Config ----
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQD9GryAKTmrMla4D-ClfkNJ2YrecUFHlc0i88pfrt4soP5R2WiTfPTtgOz_F4J8ERjA/exec";
+
+    // ---- Mobile menu ----
+    const menuToggle = document.getElementById("menuToggle");
+    const primaryNav = document.getElementById("primaryNav");
+    menuToggle.addEventListener("click", function () {
+      const open = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    primaryNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        primaryNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // ---- Form submission (Google Sheets via Apps Script) ----
+    const form = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function setStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = "form-status " + (type || "");
+    }
+
+    function showSuccess() {
+      setStatus("Thanks! We've received your details and will be in touch.", "ok");
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+    }
+
+    function showError() {
+      setStatus("Something went wrong. Please try again.", "err");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        setStatus("Please fill in name, email and phone correctly.", "err");
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      setStatus("", "");
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(function () { showSuccess(); })
+        .catch(function () { showError(); });
+    });
+  </script>
+</body>
+</html>
